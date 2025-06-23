@@ -112,11 +112,12 @@ class Course(CanvasEntity):
                 main_folder = folder
                 break
 
-        # Change name of folder
-        main_folder[u"name"] = u"Other Files"
+        if main_folder:
+            # Change name of folder
+            main_folder[u"name"] = u"Other Files"
 
-        folder = Folder(main_folder, self)
-        self.add_child(folder)
+            folder = Folder(main_folder, self)
+            self.add_child(folder)
 
     def walk(self, counter):
         """ Walk by adding all Modules and AssignmentFolder objects to the list of children """
